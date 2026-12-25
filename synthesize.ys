@@ -1,0 +1,17 @@
+# From repository root: yosys -s synthesize.ys
+# Inference inspection only. No FPGA target or ASIC technology library specified.
+read_verilog -sv dual_port_mem_ctrl.sv
+hierarchy -check -top dual_port_mem_ctrl
+proc
+opt
+memory -nomap
+opt
+check -assert
+stat
+# Map to generic gates for design sanity, not technology-specific PPA.
+memory_map
+opt
+techmap
+opt
+check -assert
+stat

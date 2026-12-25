@@ -1,0 +1,15 @@
+--- 4-bit address / 16-bit word ---
+VCD info: dumpfile waveform.vcd opened for output.
+CONFIG ADDR_WIDTH=4 DATA_WIDTH=16 RANDOM_CYCLES=1500 SEED=C0FFEE05
+COVER cycles=1549 a_accept=786 b_accept=715 a_reads=397 b_reads=362 b_stalls=138
+COVER same_RR=58 same_WW=44 same_AR_BW=57 same_AW_BR=37 distinct_both=236 reset=2
+PASS: all handshake, read data, collision and reset checks; full memory audit.
+tb_dual_port_mem_ctrl.sv:209: $finish called at 15496000 (1ps)
+--- 3-bit address / 8-bit word ---
+VCD info: dumpfile waveform.vcd opened for output.
+CONFIG ADDR_WIDTH=3 DATA_WIDTH=8 RANDOM_CYCLES=1500 SEED=C0FFEE05
+COVER cycles=1533 a_accept=771 b_accept=701 a_reads=386 b_reads=353 b_stalls=146
+COVER same_RR=51 same_WW=43 same_AR_BW=62 same_AW_BR=41 distinct_both=231 reset=2
+PASS: all handshake, read data, collision and reset checks; full memory audit.
+tb_dual_port_mem_ctrl.sv:209: $finish called at 15336000 (1ps)
+PASS: both parameter configurations

@@ -1,0 +1,578 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Executing script file `synthesize.ys' --
+
+1. Executing Verilog-2005 frontend: dual_port_mem_ctrl.sv
+Parsing SystemVerilog input from `dual_port_mem_ctrl.sv' to AST representation.
+Generating RTLIL representation for module `\dual_port_mem_ctrl'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \dual_port_mem_ctrl
+
+2.2. Analyzing design hierarchy..
+Top module:  \dual_port_mem_ctrl
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 5 switch rules as full_case in process $proc$dual_port_mem_ctrl.sv:41$16 in module dual_port_mem_ctrl.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 6 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~5 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\dual_port_mem_ctrl.$proc$dual_port_mem_ctrl.sv:41$16'.
+     1/22: $3$memwr$\mem$dual_port_mem_ctrl.sv:61$2_EN[15:0]$45
+     2/22: $3$memwr$\mem$dual_port_mem_ctrl.sv:61$2_DATA[15:0]$44
+     3/22: $3$memwr$\mem$dual_port_mem_ctrl.sv:61$2_ADDR[3:0]$43
+     4/22: $2$memwr$\mem$dual_port_mem_ctrl.sv:61$2_EN[15:0]$42
+     5/22: $2$memwr$\mem$dual_port_mem_ctrl.sv:61$2_DATA[15:0]$41
+     6/22: $2$memwr$\mem$dual_port_mem_ctrl.sv:61$2_ADDR[3:0]$40
+     7/22: $3$memwr$\mem$dual_port_mem_ctrl.sv:54$1_EN[15:0]$38
+     8/22: $3$memwr$\mem$dual_port_mem_ctrl.sv:54$1_DATA[15:0]$37
+     9/22: $3$memwr$\mem$dual_port_mem_ctrl.sv:54$1_ADDR[3:0]$36
+    10/22: $2$memwr$\mem$dual_port_mem_ctrl.sv:54$1_EN[15:0]$35
+    11/22: $2$memwr$\mem$dual_port_mem_ctrl.sv:54$1_DATA[15:0]$34
+    12/22: $2$memwr$\mem$dual_port_mem_ctrl.sv:54$1_ADDR[3:0]$33
+    13/22: $0\b_rvalid[0:0]
+    14/22: $0\a_rvalid[0:0]
+    15/22: $1$memwr$\mem$dual_port_mem_ctrl.sv:61$2_EN[15:0]$28
+    16/22: $1$memwr$\mem$dual_port_mem_ctrl.sv:61$2_DATA[15:0]$27
+    17/22: $1$memwr$\mem$dual_port_mem_ctrl.sv:61$2_ADDR[3:0]$26
+    18/22: $1$memwr$\mem$dual_port_mem_ctrl.sv:54$1_EN[15:0]$25
+    19/22: $1$memwr$\mem$dual_port_mem_ctrl.sv:54$1_DATA[15:0]$24
+    20/22: $1$memwr$\mem$dual_port_mem_ctrl.sv:54$1_ADDR[3:0]$23
+    21/22: $0\b_rdata[15:0]
+    22/22: $0\a_rdata[15:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\dual_port_mem_ctrl.\a_rvalid' using process `\dual_port_mem_ctrl.$proc$dual_port_mem_ctrl.sv:41$16'.
+  created $dff cell `$procdff$179' with positive edge clock.
+Creating register for signal `\dual_port_mem_ctrl.\a_rdata' using process `\dual_port_mem_ctrl.$proc$dual_port_mem_ctrl.sv:41$16'.
+  created $dff cell `$procdff$180' with positive edge clock.
+Creating register for signal `\dual_port_mem_ctrl.\b_rvalid' using process `\dual_port_mem_ctrl.$proc$dual_port_mem_ctrl.sv:41$16'.
+  created $dff cell `$procdff$181' with positive edge clock.
+Creating register for signal `\dual_port_mem_ctrl.\b_rdata' using process `\dual_port_mem_ctrl.$proc$dual_port_mem_ctrl.sv:41$16'.
+  created $dff cell `$procdff$182' with positive edge clock.
+Creating register for signal `\dual_port_mem_ctrl.$memwr$\mem$dual_port_mem_ctrl.sv:54$1_ADDR' using process `\dual_port_mem_ctrl.$proc$dual_port_mem_ctrl.sv:41$16'.
+  created $dff cell `$procdff$183' with positive edge clock.
+Creating register for signal `\dual_port_mem_ctrl.$memwr$\mem$dual_port_mem_ctrl.sv:54$1_DATA' using process `\dual_port_mem_ctrl.$proc$dual_port_mem_ctrl.sv:41$16'.
+  created $dff cell `$procdff$184' with positive edge clock.
+Creating register for signal `\dual_port_mem_ctrl.$memwr$\mem$dual_port_mem_ctrl.sv:54$1_EN' using process `\dual_port_mem_ctrl.$proc$dual_port_mem_ctrl.sv:41$16'.
+  created $dff cell `$procdff$185' with positive edge clock.
+Creating register for signal `\dual_port_mem_ctrl.$memwr$\mem$dual_port_mem_ctrl.sv:61$2_ADDR' using process `\dual_port_mem_ctrl.$proc$dual_port_mem_ctrl.sv:41$16'.
+  created $dff cell `$procdff$186' with positive edge clock.
+Creating register for signal `\dual_port_mem_ctrl.$memwr$\mem$dual_port_mem_ctrl.sv:61$2_DATA' using process `\dual_port_mem_ctrl.$proc$dual_port_mem_ctrl.sv:41$16'.
+  created $dff cell `$procdff$187' with positive edge clock.
+Creating register for signal `\dual_port_mem_ctrl.$memwr$\mem$dual_port_mem_ctrl.sv:61$2_EN' using process `\dual_port_mem_ctrl.$proc$dual_port_mem_ctrl.sv:41$16'.
+  created $dff cell `$procdff$188' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 5 empty switches in `\dual_port_mem_ctrl.$proc$dual_port_mem_ctrl.sv:41$16'.
+Removing empty process `dual_port_mem_ctrl.$proc$dual_port_mem_ctrl.sv:41$16'.
+Cleaned up 5 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dual_port_mem_ctrl.
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dual_port_mem_ctrl.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dual_port_mem_ctrl'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dual_port_mem_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$135.
+    dead port 1/2 on $mux $procmux$129.
+    dead port 1/2 on $mux $procmux$123.
+    dead port 1/2 on $mux $procmux$117.
+    dead port 2/2 on $mux $procmux$114.
+    dead port 1/2 on $mux $procmux$108.
+    dead port 2/2 on $mux $procmux$105.
+    dead port 1/2 on $mux $procmux$99.
+    dead port 2/2 on $mux $procmux$96.
+    dead port 1/2 on $mux $procmux$90.
+    dead port 1/2 on $mux $procmux$84.
+    dead port 1/2 on $mux $procmux$78.
+    dead port 1/2 on $mux $procmux$72.
+    dead port 2/2 on $mux $procmux$69.
+    dead port 1/2 on $mux $procmux$63.
+    dead port 2/2 on $mux $procmux$60.
+    dead port 1/2 on $mux $procmux$54.
+    dead port 2/2 on $mux $procmux$51.
+Removed 18 multiplexer ports.
+<suppressed ~10 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dual_port_mem_ctrl.
+    Consolidated identical input bits for $mux cell $procmux$94:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$procmux$94_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$94_Y [0]
+      New connections: $procmux$94_Y [15:1] = { $procmux$94_Y [0] $procmux$94_Y [0] $procmux$94_Y [0] $procmux$94_Y [0] $procmux$94_Y [0] $procmux$94_Y [0] $procmux$94_Y [0] $procmux$94_Y [0] $procmux$94_Y [0] $procmux$94_Y [0] $procmux$94_Y [0] $procmux$94_Y [0] $procmux$94_Y [0] $procmux$94_Y [0] $procmux$94_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$49:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$procmux$49_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$49_Y [0]
+      New connections: $procmux$49_Y [15:1] = { $procmux$49_Y [0] $procmux$49_Y [0] $procmux$49_Y [0] $procmux$49_Y [0] $procmux$49_Y [0] $procmux$49_Y [0] $procmux$49_Y [0] $procmux$49_Y [0] $procmux$49_Y [0] $procmux$49_Y [0] $procmux$49_Y [0] $procmux$49_Y [0] $procmux$49_Y [0] $procmux$49_Y [0] $procmux$49_Y [0] }
+  Optimizing cells in module \dual_port_mem_ctrl.
+    Consolidated identical input bits for $mux cell $procmux$120:
+      Old ports: A=16'0000000000000000, B=$3$memwr$\mem$dual_port_mem_ctrl.sv:54$1_EN[15:0]$38, Y=$procmux$120_Y
+      New ports: A=1'0, B=$procmux$94_Y [0], Y=$procmux$120_Y [0]
+      New connections: $procmux$120_Y [15:1] = { $procmux$120_Y [0] $procmux$120_Y [0] $procmux$120_Y [0] $procmux$120_Y [0] $procmux$120_Y [0] $procmux$120_Y [0] $procmux$120_Y [0] $procmux$120_Y [0] $procmux$120_Y [0] $procmux$120_Y [0] $procmux$120_Y [0] $procmux$120_Y [0] $procmux$120_Y [0] $procmux$120_Y [0] $procmux$120_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$75:
+      Old ports: A=16'0000000000000000, B=$3$memwr$\mem$dual_port_mem_ctrl.sv:61$2_EN[15:0]$45, Y=$procmux$75_Y
+      New ports: A=1'0, B=$procmux$49_Y [0], Y=$procmux$75_Y [0]
+      New connections: $procmux$75_Y [15:1] = { $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] }
+  Optimizing cells in module \dual_port_mem_ctrl.
+    Consolidated identical input bits for $mux cell $procmux$144:
+      Old ports: A=$2$memwr$\mem$dual_port_mem_ctrl.sv:61$2_EN[15:0]$42, B=16'0000000000000000, Y=$procmux$144_Y
+      New ports: A=$procmux$75_Y [0], B=1'0, Y=$procmux$144_Y [0]
+      New connections: $procmux$144_Y [15:1] = { $procmux$144_Y [0] $procmux$144_Y [0] $procmux$144_Y [0] $procmux$144_Y [0] $procmux$144_Y [0] $procmux$144_Y [0] $procmux$144_Y [0] $procmux$144_Y [0] $procmux$144_Y [0] $procmux$144_Y [0] $procmux$144_Y [0] $procmux$144_Y [0] $procmux$144_Y [0] $procmux$144_Y [0] $procmux$144_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$153:
+      Old ports: A=$2$memwr$\mem$dual_port_mem_ctrl.sv:54$1_EN[15:0]$35, B=16'0000000000000000, Y=$procmux$153_Y
+      New ports: A=$procmux$120_Y [0], B=1'0, Y=$procmux$153_Y [0]
+      New connections: $procmux$153_Y [15:1] = { $procmux$153_Y [0] $procmux$153_Y [0] $procmux$153_Y [0] $procmux$153_Y [0] $procmux$153_Y [0] $procmux$153_Y [0] $procmux$153_Y [0] $procmux$153_Y [0] $procmux$153_Y [0] $procmux$153_Y [0] $procmux$153_Y [0] $procmux$153_Y [0] $procmux$153_Y [0] $procmux$153_Y [0] $procmux$153_Y [0] }
+  Optimizing cells in module \dual_port_mem_ctrl.
+Performed a total of 6 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dual_port_mem_ctrl'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$179 ($dff) from module dual_port_mem_ctrl (D = $logic_and$dual_port_mem_ctrl.sv:49$30_Y, Q = \a_rvalid, rval = 1'0).
+Adding SRST signal on $procdff$180 ($dff) from module dual_port_mem_ctrl (D = $procmux$174_Y, Q = \a_rdata, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$192 ($sdff) from module dual_port_mem_ctrl (D = $memrd$\mem$dual_port_mem_ctrl.sv:56$39_DATA, Q = \a_rdata).
+Adding SRST signal on $procdff$181 ($dff) from module dual_port_mem_ctrl (D = $logic_and$dual_port_mem_ctrl.sv:50$32_Y, Q = \b_rvalid, rval = 1'0).
+Adding SRST signal on $procdff$182 ($dff) from module dual_port_mem_ctrl (D = $procmux$165_Y, Q = \b_rdata, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$199 ($sdff) from module dual_port_mem_ctrl (D = $memrd$\mem$dual_port_mem_ctrl.sv:63$46_DATA, Q = \b_rdata).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dual_port_mem_ctrl..
+Removed 14 unused cells and 112 unused wires.
+<suppressed ~15 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dual_port_mem_ctrl.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dual_port_mem_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dual_port_mem_ctrl.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dual_port_mem_ctrl'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dual_port_mem_ctrl..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dual_port_mem_ctrl.
+
+4.16. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing MEMORY pass.
+
+5.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 1 transformations.
+
+5.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing dual_port_mem_ctrl.mem write port 0.
+  Analyzing dual_port_mem_ctrl.mem write port 1.
+
+5.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\mem'[0] in module `\dual_port_mem_ctrl': merging output FF to cell.
+    Write port 0: don't care on collision.
+    Write port 1: don't care on collision.
+Checking read port `\mem'[1] in module `\dual_port_mem_ctrl': merging output FF to cell.
+    Write port 0: don't care on collision.
+    Write port 1: don't care on collision.
+
+5.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dual_port_mem_ctrl..
+Removed 2 unused cells and 34 unused wires.
+<suppressed ~3 debug messages>
+
+5.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory dual_port_mem_ctrl.mem by address:
+Consolidating write ports of memory dual_port_mem_ctrl.mem by address:
+Consolidating write ports of memory dual_port_mem_ctrl.mem using sat-based resource sharing:
+  Checking group clocked with posedge \clk, width 16: ports 0, 1.
+  Common input cone for all EN signals: 16 cells.
+  Size of unconstrained SAT problem: 114 variables, 269 clauses
+  According to SAT solver sharing of port 0 with port 1 is not possible.
+
+5.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dual_port_mem_ctrl..
+
+5.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dual_port_mem_ctrl.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dual_port_mem_ctrl'.
+Removed a total of 0 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dual_port_mem_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~6 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dual_port_mem_ctrl.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dual_port_mem_ctrl'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dual_port_mem_ctrl..
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dual_port_mem_ctrl.
+
+6.9. Finished OPT passes. (There is nothing left to do.)
+
+7. Executing CHECK pass (checking for obvious problems).
+Checking module dual_port_mem_ctrl...
+Found and reported 0 problems.
+
+8. Printing statistics.
+
+=== dual_port_mem_ctrl ===
+
+   Number of wires:                 50
+   Number of wire bits:            314
+   Number of public wires:          19
+   Number of public wire bits:      85
+   Number of ports:                 17
+   Number of port bits:             83
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 39
+     $eq                             1
+     $logic_and                      8
+     $logic_not                      4
+     $logic_or                       1
+     $mem_v2                         1
+     $mux                           18
+     $not                            2
+     $reduce_and                     2
+     $sdff                           2
+
+9. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \mem in module \dual_port_mem_ctrl:
+  created 16 $dff cells and 0 static cells of width 16.
+Extracted data FF from read port 0 of dual_port_mem_ctrl.mem: $\mem$rdreg[0]
+Extracted data FF from read port 1 of dual_port_mem_ctrl.mem: $\mem$rdreg[1]
+  read interface: 2 $dff and 30 $mux cells.
+  write interface: 32 write mux blocks.
+
+10. Executing OPT pass (performing simple optimizations).
+
+10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dual_port_mem_ctrl.
+<suppressed ~16 debug messages>
+
+10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dual_port_mem_ctrl'.
+Removed a total of 0 cells.
+
+10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dual_port_mem_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dual_port_mem_ctrl.
+Performed a total of 0 changes.
+
+10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dual_port_mem_ctrl'.
+Removed a total of 0 cells.
+
+10.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dual_port_mem_ctrl..
+Removed 0 unused cells and 56 unused wires.
+<suppressed ~1 debug messages>
+
+10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dual_port_mem_ctrl.
+
+10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dual_port_mem_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dual_port_mem_ctrl.
+Performed a total of 0 changes.
+
+10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dual_port_mem_ctrl'.
+Removed a total of 0 cells.
+
+10.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\mem[9]$257 ($dff) from module dual_port_mem_ctrl (D = $memory\mem$wrmux[9][1][0]$y$552, Q = \mem[9]).
+Adding EN signal on $memory\mem[8]$255 ($dff) from module dual_port_mem_ctrl (D = $memory\mem$wrmux[8][1][0]$y$540, Q = \mem[8]).
+Adding EN signal on $memory\mem[7]$253 ($dff) from module dual_port_mem_ctrl (D = $memory\mem$wrmux[7][1][0]$y$520, Q = \mem[7]).
+Adding EN signal on $memory\mem[6]$251 ($dff) from module dual_port_mem_ctrl (D = $memory\mem$wrmux[6][1][0]$y$508, Q = \mem[6]).
+Adding EN signal on $memory\mem[5]$249 ($dff) from module dual_port_mem_ctrl (D = $memory\mem$wrmux[5][1][0]$y$496, Q = \mem[5]).
+Adding EN signal on $memory\mem[4]$247 ($dff) from module dual_port_mem_ctrl (D = $memory\mem$wrmux[4][1][0]$y$484, Q = \mem[4]).
+Adding EN signal on $memory\mem[3]$245 ($dff) from module dual_port_mem_ctrl (D = $memory\mem$wrmux[3][1][0]$y$464, Q = \mem[3]).
+Adding EN signal on $memory\mem[2]$243 ($dff) from module dual_port_mem_ctrl (D = $memory\mem$wrmux[2][1][0]$y$448, Q = \mem[2]).
+Adding EN signal on $memory\mem[1]$241 ($dff) from module dual_port_mem_ctrl (D = $memory\mem$wrmux[1][1][0]$y$428, Q = \mem[1]).
+Adding EN signal on $memory\mem[15]$269 ($dff) from module dual_port_mem_ctrl (D = $memory\mem$wrmux[15][1][0]$y$628, Q = \mem[15]).
+Adding EN signal on $memory\mem[14]$267 ($dff) from module dual_port_mem_ctrl (D = $memory\mem$wrmux[14][1][0]$y$616, Q = \mem[14]).
+Adding EN signal on $memory\mem[13]$265 ($dff) from module dual_port_mem_ctrl (D = $memory\mem$wrmux[13][1][0]$y$604, Q = \mem[13]).
+Adding EN signal on $memory\mem[12]$263 ($dff) from module dual_port_mem_ctrl (D = $memory\mem$wrmux[12][1][0]$y$592, Q = \mem[12]).
+Adding EN signal on $memory\mem[11]$261 ($dff) from module dual_port_mem_ctrl (D = $memory\mem$wrmux[11][1][0]$y$576, Q = \mem[11]).
+Adding EN signal on $memory\mem[10]$259 ($dff) from module dual_port_mem_ctrl (D = $memory\mem$wrmux[10][1][0]$y$564, Q = \mem[10]).
+Adding EN signal on $memory\mem[0]$239 ($dff) from module dual_port_mem_ctrl (D = $memory\mem$wrmux[0][1][0]$y$408, Q = \mem[0]).
+
+10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dual_port_mem_ctrl..
+
+10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dual_port_mem_ctrl.
+<suppressed ~16 debug messages>
+
+10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dual_port_mem_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dual_port_mem_ctrl.
+Performed a total of 0 changes.
+
+10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dual_port_mem_ctrl'.
+Removed a total of 0 cells.
+
+10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dual_port_mem_ctrl..
+
+10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dual_port_mem_ctrl.
+
+10.23. Finished OPT passes. (There is nothing left to do.)
+
+11. Executing TECHMAP pass (map to technology primitives).
+
+11.1. Executing Verilog-2005 frontend: <YOSYS_SHARE_DIR>/techmap.v
+Parsing Verilog input from `<YOSYS_SHARE_DIR>/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+11.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $sdffe.
+No more expansions possible.
+<suppressed ~309 debug messages>
+
+12. Executing OPT pass (performing simple optimizations).
+
+12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dual_port_mem_ctrl.
+<suppressed ~2 debug messages>
+
+12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dual_port_mem_ctrl'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dual_port_mem_ctrl..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dual_port_mem_ctrl.
+Performed a total of 0 changes.
+
+12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dual_port_mem_ctrl'.
+Removed a total of 0 cells.
+
+12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dual_port_mem_ctrl..
+Removed 0 unused cells and 29 unused wires.
+<suppressed ~1 debug messages>
+
+12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dual_port_mem_ctrl.
+
+12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dual_port_mem_ctrl..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dual_port_mem_ctrl.
+Performed a total of 0 changes.
+
+12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dual_port_mem_ctrl'.
+Removed a total of 0 cells.
+
+12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dual_port_mem_ctrl..
+
+12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dual_port_mem_ctrl.
+
+12.16. Finished OPT passes. (There is nothing left to do.)
+
+13. Executing CHECK pass (checking for obvious problems).
+Checking module dual_port_mem_ctrl...
+Found and reported 0 problems.
+
+14. Printing statistics.
+
+=== dual_port_mem_ctrl ===
+
+   Number of wires:                253
+   Number of wire bits:           1737
+   Number of public wires:          35
+   Number of public wire bits:     341
+   Number of ports:                 17
+   Number of port bits:             83
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1631
+     $_AND_                         92
+     $_DFFE_PP_                    256
+     $_MUX_                       1180
+     $_NOT_                         17
+     $_OR_                          32
+     $_SDFFE_PP0P_                  32
+     $_SDFF_PP0_                     2
+     $_XOR_                         20
+
+End of script. Logfile hash: 0691b2d0ed, CPU: user 0.74s system 0.04s, MEM: 15.54 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 23% 10x opt_clean (0 sec), 22% 13x opt_expr (0 sec), ...
